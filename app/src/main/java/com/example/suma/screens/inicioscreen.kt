@@ -20,39 +20,45 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 @Composable
-fun inicioscreen(modifier: Modifier=Modifier){
-    var numero1 by rememberSaveable{mutableStateOf("")}
-    var numero2 by rememberSaveable {mutableStateOf("") }
-    var resultado by rememberSaveable {mutableStateOf("")}
+fun inicioscreen(modifier: Modifier = Modifier) {
+    var celsius by rememberSaveable { mutableStateOf("") }
+    var resultado by rememberSaveable { mutableStateOf("") }
+    class Conversor {
+        fun celsiusAFahrenheit(c: Double): Double {
+            return c * 9 / 5 + 32
+        }
+    }
+
+    val conversor = Conversor()
+
     Column(
-        modifier= modifier
+        modifier = modifier
             .fillMaxSize()
             .background(Color.DarkGray)
             .padding(20.dp)
-    ){
+    ) {
         TextField(
-            value= numero1,
-            onValueChange = { numero1= it},
-            label= {Text("numero 1")}
+            value = celsius,
+            onValueChange = { celsius = it },
+            label = { Text("Celsius") }
         )
-        Spacer(modifier=Modifier.height(10.dp))
-        TextField(
-            value=numero2,
-            onValueChange = {numero2=it},
-            label= {Text("numero2")}
-        )
-        Spacer(modifier=Modifier.height(10.dp))
+
+        Spacer(modifier = Modifier.height(10.dp))
+
         Button(onClick = {
-            val n1= numero1.toDoubleOrNull()?:0.0
-            val n2= numero2.toDoubleOrNull()?:0.0
-            resultado=(n1+n2).toString()
-        }) {Text("Calcular")}
+            val c = celsius.toDoubleOrNull() ?: 0.0
+            resultado = "${conversor.celsiusAFahrenheit(c)} °F"
+        }) {
+            Text("Convertir a Fahrenheit")
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
         Text(
             text = resultado,
             fontSize = 40.sp,
-            color=Color.White
+            color = Color.White
         )
-
     }
 }
 
