@@ -4,9 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -17,48 +19,44 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.material3.Text
+import androidx.compose.runtime.remember
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 @Composable
 fun inicioscreen(modifier: Modifier = Modifier) {
-    var celsius by rememberSaveable { mutableStateOf("") }
-    var resultado by rememberSaveable { mutableStateOf("") }
-    class Conversor {
-        fun celsiusAFahrenheit(c: Double): Double {
-            return c * 9 / 5 + 32
-        }
-    }
-
-    val conversor = Conversor()
-
+    var entrada by rememberSaveable { mutableStateOf("") }
+    var resultadoLista by rememberSaveable { mutableStateOf(listOf<cantidadbillete>()) }
+    val calculadora = remember { calcularbillete() }
     Column(
         modifier = modifier
+            .padding(16.dp)
             .fillMaxSize()
-            .background(Color.DarkGray)
-            .padding(20.dp)
     ) {
-        TextField(
-            value = celsius,
-            onValueChange = { celsius = it },
-            label = { Text("Celsius") }
+        OutlinedTextField(
+            value = entrada,
+            onValueChange = { entrada = it },
+            label = { Text("Cantidad de dinero") }
         )
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        Button(onClick = {
-            val c = celsius.toDoubleOrNull() ?: 0.0
-            resultado = "${conversor.celsiusAFahrenheit(c)} °F"
-        }) {
-            Text("Convertir a Fahrenheit")
+        Spacer(modifier = Modifier.height(12.dp))
+        Button(
+            onClick = {
+                val monto = entrada.toIntOrNull() ?: 0
+                resultadoLista = calculadora.descomponer(monto)
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Calcular billetes")
         }
-
-        Spacer(modifier = Modifier.height(10.dp))
-
+        Spacer(modifier = Modifier.height(16.dp))
         Text(
-            text = resultado,
-            fontSize = 40.sp,
-            color = Color.White
+            text = "Resultado:",
+            fontWeight = FontWeight.Bold
         )
+        Column(modifier = Modifier.padding(top = 8.dp)) {
+            resultadoLista.forEach { item -> Text(text = "${item.billete.tipo} ${item.billete.valor} -> cantidad: ${item.cantidad}  usa:${item.uso()}"
+                )
+            }
+        }
     }
 }
 
