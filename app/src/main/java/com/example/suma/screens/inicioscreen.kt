@@ -19,11 +19,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.material3.Text
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.suma.viewmodel.SumaViewModel
+
 @Composable
-fun inicioscreen(modifier: Modifier=Modifier){
-    var numero1 by rememberSaveable{mutableStateOf("")}
-    var numero2 by rememberSaveable {mutableStateOf("") }
-    var resultado by rememberSaveable {mutableStateOf("")}
+fun inicioscreen(modifier: Modifier=Modifier, viewModel: SumaViewModel = viewModel()){
+
     Column(
         modifier= modifier
             .fillMaxSize()
@@ -31,24 +32,22 @@ fun inicioscreen(modifier: Modifier=Modifier){
             .padding(20.dp)
     ){
         TextField(
-            value= numero1,
-            onValueChange = { numero1= it},
+            value= viewModel.numero1.value,
+            onValueChange = { viewModel.numero1.value= it},
             label= {Text("numero 1")}
         )
         Spacer(modifier=Modifier.height(10.dp))
         TextField(
-            value=numero2,
-            onValueChange = {numero2=it},
+            value=viewModel.numero2.value,
+            onValueChange = {viewModel.numero2.value=it},
             label= {Text("numero2")}
         )
         Spacer(modifier=Modifier.height(10.dp))
         Button(onClick = {
-            val n1= numero1.toDoubleOrNull()?:0.0
-            val n2= numero2.toDoubleOrNull()?:0.0
-            resultado=(n1+n2).toString()
+            viewModel.calcular()
         }) {Text("Calcular")}
         Text(
-            text = resultado,
+            text = viewModel.resultado.value,
             fontSize = 40.sp,
             color=Color.White
         )

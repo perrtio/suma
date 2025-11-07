@@ -58,4 +58,5 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation("androidx.graphics:graphics-shapes:1.0.1")
     implementation("androidx.constraintlayout:constraintlayout-compose:1.1.0-alpha13")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.6")
 }
