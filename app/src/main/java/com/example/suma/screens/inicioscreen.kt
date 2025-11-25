@@ -24,7 +24,6 @@ import com.example.suma.viewmodel.SumaViewModel
 
 @Composable
 fun inicioscreen(modifier: Modifier=Modifier, viewModel: SumaViewModel = viewModel()){
-
     Column(
         modifier= modifier
             .fillMaxSize()
